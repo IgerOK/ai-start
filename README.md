@@ -9,6 +9,13 @@
 Не зависит от агента: Agnes Code, Claude, Gemini, Copilot, локальные
 модели, …
 
+## Автор и рабочий репозиторий
+
+- **Автор:** [IgerOK](https://github.com/IgerOK)
+- **Рабочий репозиторий:** [https://github.com/IgerOK/ai-start](https://github.com/IgerOK/ai-start)
+
+Клонировать: `git clone https://github.com/IgerOK/ai-start`
+
 ## Два слоя
 
 | Слой | Содержимое | Где хранится |
