@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# pre-commit hook (optional, Unix). Enable once:
-#   git config core.hooksPath <repo>/.git/hooks   (or copy this file there)
-# Then run:  bash optional-unix/memory-check.sh
+# pre-commit hook (необязательно, Unix). Включить один раз:
+#   git config core.hooksPath <repo>/.git/hooks   (или скопируйте этот файл туда)
+# Затем выполнять:  bash optional-unix/memory-check.sh
 exec bash "$(git rev-parse --show-toplevel)/optional-unix/memory-check.sh"

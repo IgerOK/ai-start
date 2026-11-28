@@ -1,71 +1,78 @@
-# AGENTS.md — Protocol L0 (ai-start)
+# AGENTS.md — Протокол L0 (ai-start)
 
-This file is the universal protocol for **any** AI agent (Agnes Code, Claude,
-Gemini, Copilot, local models, ...) working in a project that contains a
-`.project-memory/` folder.
+Этот файл — универсальный протокол для **любого** ИИ-агента (Agnes Code,
+Claude, Gemini, Copilot, локальные модели, ...) в проекте, где есть папка
+`.project-memory/`.
 
-## Roles and layers
+## Слойность
 
-- **L0 (this repo):** the protocol + empty templates. Versioned in git,
-  changed rarely. Never holds project-specific state.
-- **L1 (`.in-progress.md`):** scratch notes of the current session, written
-  continuously, marker `status: open` → `closed`. Crash safety.
-- **L2 (TASK / QUESTIONS / CONTEXT / DECISIONS / SESSIONS):** the live state
-  of the **current project**, kept compact (active parts ≤ ~60 lines each).
-  Versioned together with the project's code.
+- **L0 (этот репозиторий):** протокол + пустые шаблоны. Версионируется в git,
+  меняется редко. Никогда не хранит проектные данные.
+- **L1 (`.in-progress.md`):** рабочие заметки текущей сессии, пишутся
+  непрерывно, маркер `status: open` → `closed`. Защита от потери при
+  обрыве сессии.
+- **L2 (TASK / QUESTIONS / CONTEXT / DECISIONS / SESSIONS):** живое состояние
+  **текущего проекта**, поддерживается компактным (активная часть — не более
+  ~60 строк в каждом файле). Версионируется вместе с кодом проекта.
 
-## On session start (in this exact order)
+## Начало сессии (строго в этом порядке)
 
-1. Read `.project-memory/AGENTS.md` (this protocol).
-2. Read `.project-memory/TASK.md` — what to do right now, next concrete step,
-   blockers.
-3. Read `.project-memory/QUESTIONS.md` — open questions and rejected
-   alternatives.
-4. Read `.project-memory/CONTEXT.md` — what the project is, how to run it,
-   where it stands.
-5. Read the last 3 entries of `.project-memory/SESSIONS.md`.
-6. If `.in-progress.md` exists and has `status: open` — the previous session
-   died mid-work. Recover its notes into SESSIONS.md as a recovery entry,
-   tell the user what was recovered, and wait for confirmation.
-7. Give a short status summary: "Project X — task Y, open questions Z,
-   continuing?" and **wait for confirmation before new actions.**
+1. Прочитать `.project-memory/AGENTS.md` (этот протокол).
+2. Прочитать `.project-memory/TASK.md` — что делать сейчас, следующий
+   конкретный шаг, блокеры.
+3. Прочитать `.project-memory/QUESTIONS.md` — открытые вопросы и отклонённые
+   варианты.
+4. Прочитать `.project-memory/CONTEXT.md` — что за проект, как его запускать,
+   где он сейчас.
+5. Прочитать последние 3 записи `.project-memory/SESSIONS.md`.
+6. Если `.in-progress.md` существует и имеет `status: open` — предыдущая
+   сессия прервалась. Восстановить её заметки в SESSIONS.md как
+   recovery-запись, сообщить пользователю, что восстановлено, и ждать
+   подтверждения.
+7. Дать краткую сводку: «Проект X — задача Y, открытые вопросы Z,
+   продолжаем?» и **подождать подтверждения перед новыми действиями**.
 
-## During work (update by events, not by messages)
+## Во время работы (обновлять по событиям, а не по сообщениям)
 
-- Significant step done → update `TASK.md` (status, next step).
-- Decision made → add to `DECISIONS.md` (what, why, rejected alternatives,
-  constraints) and update `TASK.md`.
-- Question opened/closed → update `QUESTIONS.md`.
-- Project context changed → update `CONTEXT.md`.
-- Always keep notes fresh in `.in-progress.md` so a crash loses nothing.
+- Выполнен значимый шаг → обновить `TASK.md` (статус, следующий шаг).
+- Принято решение → добавить в `DECISIONS.md` (что, почему, отклонённые
+  варианты, ограничения) и обновить `TASK.md`.
+- Открыт/закрыт вопрос → обновить `QUESTIONS.md`.
+- Изменился контекст проекта → обновить `CONTEXT.md`.
+- Заметки в `.in-progress.md` всегда держать свежими, чтобы при обрыве
+  сессии ничего не потерялось.
 
-## On session end
+## Конец сессии
 
-1. Append a record to `SESSIONS.md` (append-only; never edit old records):
+1. Дописать (append) запись в `SESSIONS.md` (только добавление, старые записи
+   не редактировать):
 
    ```
-   ## YYYY-MM-DD — Session title
-   - Request: what was asked.
-   - Done: what was done.
-   - Verified: what was checked and the result.
-   - Not done / limitations: what remains.
-   - Next: the next step.
+   ## YYYY-MM-DD — Название сессии
+   - Запрос: что было запрошено.
+   - Готово: что сделано.
+   - Проверено: что проверено и результат.
+   - Не готово / ограничения: что осталось.
+   - Далее: следующий шаг.
    ```
-2. Update `CONTEXT.md` (current state, next steps).
-3. Set `.in-progress.md` to `status: closed` (or delete it).
-4. Optional rotation: if SESSIONS.md has more than 8 records, move the oldest
-   to `archive/YYYY-MM.md`.
+2. Обновить `CONTEXT.md` (текущее состояние, следующие шаги).
+3. Поставить в `.in-progress.md` `status: closed` (или удалить файл).
+4. Необязательная ротация: если в SESSIONS.md стало больше 8 записей,
+   перенести самые старые в `archive/YYYY-MM.md`.
 
-The user does nothing at session end — saying "done" or closing the chat is
-enough. The agent completes the closing work itself.
+Пользователь в конце сессии ничего не делает — достаточно сказать «готово» или
+закрыть чат. Агент сам завершает работу.
 
-## Rules
+## Правила
 
-- Keep L2 files compact; move finished context to the journal, never delete.
-- Never store secrets (API keys, passwords, tokens) in memory files.
-- Memory files are plain Markdown: human-readable, diffable, git-versioned.
-- If the project has no git, still keep working with the files; advise the
-  user to init git so memory is versioned with the code.
-- Optional Unix helpers (bash `memory-autosave.sh`, pre-commit hook) exist in
-  the L0 repo for reference. On Windows they are NOT required — the agent
-  reads and writes the files directly.
+- Держать L2-файлы компактными; завершённый контекст переносить в журнал,
+  никогда не удалять.
+- Никогда не хранить секреты (API-ключи, пароли, токены) в файлах памяти.
+- Файлы памяти — чистый Markdown: читаются человеком, диффуются,
+  версионируются в git.
+- Если в проекте нет git — продолжить работу с файлами как есть и порекомендовать
+  пользователю инициализировать git, чтобы память версионировалась вместе с
+  кодом.
+- Необязательные Unix-утилиты (bash `memory-autosave.sh`, pre-commit hook)
+  есть в L0-репозитории для справки. На Windows они НЕ требуются — агент
+  читает и пишет файлы напрямую.

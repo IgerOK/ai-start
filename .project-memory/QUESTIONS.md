@@ -1,13 +1,13 @@
 # QUESTIONS
 
-## Open
+## Открытые
 <!--
-- Question?
-  Context / why it matters:
-  Current leaning:
+- Вопрос?
+  Контекст / почему это важно:
+  Насколько склоняемся сейчас:
 -->
 
-## Rejected alternatives
+## Отклонённые варианты
 <!--
-- Option: why it was rejected, what replaced it.
+- Вариант: почему отклонён, чем заменён.
 -->

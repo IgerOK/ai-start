@@ -1,13 +1,13 @@
 # CONTEXT
 
-## What is this project
-<!-- one or two sentences -->
+## Что это за проект
+<!-- одно-два предложения -->
 
-## How to run it
-<!-- commands: build, run, test -->
+## Как запустить
+<!-- команды: сборка, запуск, тесты -->
 
-## Current state
-<!-- where the project stands, in a few lines -->
+## Текущее состояние
+<!-- где сейчас проект, пара строк -->
 
-## Next steps
-<!-- bullets, most important first -->
+## Следующие шаги
+<!-- список, самое важное сверху -->

@@ -1,9 +1,9 @@
 # DECISIONS
 
 <!--
-## YYYY-MM-DD — Decision title
-- Decision:
-- Why:
-- Rejected alternatives:
-- Constraints / consequences:
+## YYYY-MM-DD — Название решения
+- Решение:
+- Почему:
+- Отклонённые варианты:
+- Ограничения / последствия:
 -->

@@ -1,64 +1,66 @@
 # ai-start
 
-**One "zero" memory layer for any AI coding agent.** A folder of plain
-Markdown notes that any agent reads at session start and updates as it works,
-so a new chat never starts from scratch. No APIs, no databases, no
-install — just text files in git.
+**Один «нулевой» слой памяти для любого ИИ-агента с кодом.** Папка из
+обычных Markdown-заметок, которую любой агент читает в начале сессии и
+обновляет в процессе работы, — чтобы новый чат никогда не начинался с
+чистого листа. Без API, без баз данных, без установки — просто
+текстовые файлы в git.
 
-Agent-agnostic: Agnes Code, Claude, Gemini, Copilot, local models, …
+Не зависит от агента: Agnes Code, Claude, Gemini, Copilot, локальные
+модели, …
 
-## Two layers
+## Два слоя
 
-| Layer | Content | Where it lives |
+| Слой | Содержимое | Где хранится |
 |---|---|---|
-| **L0** | This repo: protocol (`AGENTS.md`) + empty templates | One shared repo, rarely changed |
-| **L2** | Live project state (`TASK`, `CONTEXT`, `DECISIONS`, …) | Inside each project's `.project-memory/`, versioned with the code |
+| **L0** | Этот репозиторий: протокол (`AGENTS.md`) + пустые шаблоны | Один общий репозиторий, меняется редко |
+| **L2** | Живое состояние проекта (`TASK`, `CONTEXT`, `DECISIONS`, …) | Внутри `.project-memory/` каждого проекта, версионируется с кодом |
 
-Never mix L0 and L2 in one repo: L0 stays empty; each project gets its own
-state folder.
+Никогда не смешивать L0 и L2 в одном репозитории: L0 остаётся пустым;
+каждый проект получает свою папку состояния.
 
-## How to use
+## Как использовать
 
-1. In your project, ask any agent:
+1. В своём проекте попросите любого агента:
 
    ```
-   Read the protocol at https://github.com/IgerOK/ai-start/raw/main/AGENTS.md
-   and instantiate .project-memory/ in this project from the templates at
+   Прочитай протокол по ссылке
+   https://github.com/IgerOK/ai-start/raw/main/AGENTS.md
+   и разверни .project-memory/ в этом проекте по шаблонам
    https://github.com/IgerOK/ai-start/tree/main/.project-memory.
-   Then work according to the protocol.
+   После этого работай по протоколу.
    ```
 
-2. The agent copies the template files into `.project-memory/`, fills them
-   with the real project state, and follows the protocol (read at start,
-   update on events, journal at end).
-3. Commit `.project-memory/` with your code. Memory is versioned, diffable,
-   and recoverable.
+2. Агент копирует шаблонные файлы в `.project-memory/`, заполняет их
+   реальным состоянием проекта и следует протоколу (читать в начале,
+   обновлять по событиям, вести журнал в конце).
+3. Коммитьте `.project-memory/` вместе с кодом. Память версионируется,
+   диффуется и восстанавливается.
 
-## Repository layout
+## Структура репозитория
 
 ```
-AGENTS.md                  # L0 protocol (the single source of truth)
-.project-memory/           # empty templates to copy into a project
-  TASK.md                  # what to do right now + next step
-  QUESTIONS.md             # open questions, rejected alternatives
-  CONTEXT.md               # what the project is, how to run it
-  DECISIONS.md             # decisions with reasons
-  SESSIONS.md              # append-only session journal
-  .in-progress.md          # L1 scratch, crash safety (status: open/closed)
-  archive/                 # rotated old session records
-README.md                  # user memo
-optional-unix/             # reference helpers, NOT required on Windows
-  memory-autosave.sh       # rescue commit of unsaved memory
-  memory-check.sh          # sanity checks (stale files, secrets)
-  pre-commit               # git hook that runs memory-check.sh
+AGENTS.md                  # L0-протокол (единый источник истины)
+.project-memory/           # Пустые шаблоны для копирования в проект
+  TASK.md                  # Что делать сейчас + следующий шаг
+  QUESTIONS.md            # Открытые вопросы, отклонённые варианты
+  CONTEXT.md              # Что за проект, как его запускать
+  DECISIONS.md            # Решения с обоснованием
+  SESSIONS.md             # Журнал сессий (только добавление)
+  .in-progress.md         # L1-заметки, защита от обрыва (status: open/closed)
+  archive/                # Старые журнальные записи после ротации
+README.md                  # Заметка для человека
+optional-unix/             # Справочные утилиты, на Windows НЕ требуются
+  memory-autosave.sh       # Спасательный коммит несохранённой памяти
+  memory-check.sh          # Sanity-проверки (устаревшие файлы, секреты)
+  pre-commit               # Git-хук, запускающий memory-check.sh
 ```
 
-## Windows note
+## Замечание для Windows
 
-On Windows the agent simply reads/writes the Markdown files directly — the
-bash helpers are optional and can be ignored. Git remains the source of truth
-for history.
+На Windows агент просто читает/пишет Markdown-файлы напрямую — bash-утилиты
+необязательны и можно их проигнорировать. Git остаётся источником истории.
 
-## License
+## Лицензия
 
-MIT — use it, fork it, rename it.
+MIT — используйте, форкайте, переименовывайте.

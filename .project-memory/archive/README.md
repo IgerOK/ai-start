@@ -1,1 +1,1 @@
-# Rotated session records (YYYY-MM.md) live here.
+# В этом каталоге живут перенесённые записи журнала сессий (файлы вида YYYY-MM.md).
