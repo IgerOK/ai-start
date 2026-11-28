@@ -1,13 +1,18 @@
-Прочитай протокол по ссылке
+Прочитай протокол: файл AGENTS.md в корне проекта или
+.project-memory/AGENTS.md (обновляй обе идентичные копии в проекте).
+Если файлов ещё нет — возьми по ссылкам:
 https://github.com/IgerOK/ai-start/raw/main/AGENTS.md
-(если AGENTS.md уже лежит в корне проекта — читай его).
+и https://github.com/IgerOK/ai-start/tree/main/.project-memory
+(или клонируй L0-репозиторий
+https://github.com/IgerOK/ai-start).
 
 Проверь .project-memory/ в корне проекта:
 - если папка уже развёрнута по шаблонам — используй её как есть;
 - если её нет — разверни по шаблонам
   https://github.com/IgerOK/ai-start/tree/main/.project-memory
-  (или клонируй L0-репозиторий https://github.com/IgerOK/ai-start
-  и скопируй его папку .project-memory/).
+  (или клонируй L0-репозиторий
+  https://github.com/IgerOK/ai-start и скопируй его папку
+  .project-memory/).
 
 После этого работай по протоколу:
 
