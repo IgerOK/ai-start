@@ -1,0 +1,7 @@
+* text=auto eol=lf
+
+# Бинарные файлы
+*.bundle binary
+*.png binary
+*.jpg binary
+*.gif binary

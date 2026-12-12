@@ -1,0 +1,13 @@
+# Живая память рабочего проекта — не часть шаблона
+.project-memory/
+
+Desktop.ini
+.DS_Store
+
+# Редакторы и временные файлы
+.zed/
+.vscode/
+.idea/
+*.tmp
+*.swp
+*.bak
